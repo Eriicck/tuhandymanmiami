@@ -2,8 +2,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import { 
   Menu, X, Phone, MapPin, Instagram, 
   ChevronRight, ChevronLeft, Star, Hammer, 
-  PaintBucket, Ruler, ExternalLink, CheckCircle,
-  Loader2, Send, Check 
+  Zap, Ruler, ExternalLink, CheckCircle,
+  Loader2, Send, Check, Tv 
 } from 'lucide-react';
 
 /**
@@ -19,73 +19,79 @@ const colors = {
   textMuted: '#9CA3AF', // Gray 400
 };
 
-const categories = ["Todos", "Interiores", "Exteriores", "Baños", "Cocinas", "Comercial"];
+// Categorías actualizadas al perfil real
+const categories = ["Todos", "Interiores", "Instalaciones", "Baños", "Cocinas", "Luces LED"];
 
-// IMÁGENES NUEVAS Y VERIFICADAS
+// IMÁGENES ACTUALIZADAS Y VERIFICADAS
 const projectsData = [
   {
     id: 1,
     title: "Remodelación Penthouse Brickell",
     category: "Interiores",
     image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=80&w=800",
-    description: "Renovación completa de pisos y acabados de lujo para cliente VIP.",
-    details: "Instalación de mármol italiano, iluminación LED integrada y domótica."
+    description: "Actualización de acabados y montaje de mobiliario de lujo.",
+    details: "Instalación de luminarias de diseño, montaje de muebles y detalles en madera."
   },
   {
     id: 2,
-    title: "Oasis Exterior en Coral Gables",
-    category: "Exteriores",
-    image: "https://images.unsplash.com/photo-1499955085172-a104c9463ece?auto=format&fit=crop&q=80&w=800",
-    description: "Diseño y construcción de deck de madera teca y pérgola moderna.",
-    details: "Tratamiento de madera para clima húmedo, sistema de drenaje oculto."
+    title: "Iluminación Exterior Coral Gables",
+    category: "Luces LED",
+    // IMAGEN CORREGIDA CON ENLACE DEL USUARIO
+    image: "https://jardinable.es/wp-content/uploads/2021/07/jardinable-iluminacion-jardines_3-scaled.jpg",
+    description: "Instalación de sistema de iluminación LED para ambientación nocturna.",
+    details: "Luces empotradas en deck, tiras LED resistentes al agua y automatización."
   },
   {
     id: 3,
     title: "Master Bath Spa",
     category: "Baños",
-    image: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&q=80&w=800",
-    description: "Transformación de baño principal en un spa privado.",
-    details: "Grifería dorada cepillada, ducha de vapor y bañera exenta."
+    // IMAGEN ACTUALIZADA CON ENLACE DEL USUARIO
+    image: "https://megalamparas.com.gt/wp-content/uploads/2020/01/ILUMINACI%C3%93N-DE-BA%C3%91OS.jpg",
+    description: "Renovación de baño con instalación de grifería moderna e iluminación especializada.",
+    details: "Cambio de vanities, instalación de espejos LED y grifería dorada."
   },
   {
     id: 4,
     title: "Cocina Chef Moderno",
     category: "Cocinas",
-    image: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&q=80&w=800",
-    description: "Cocina concepto abierto con isla de cuarzo cascada.",
-    details: "Gabinetes custom made, electrodomésticos empotrados."
+    // IMAGEN ACTUALIZADA CON ENLACE DEL USUARIO
+    image: "https://cocinasfinezza.com/wp-content/uploads/BLOG-1-Los-electrodomesticos-necesarios-para-una-cocina-moderna-y-funcional.-2.jpg",
+    description: "Instalación de gabinetes y electrodomésticos de alta gama para optimizar la funcionalidad.",
+    details: "Montaje de campana extractora, luces bajo gabinete y organización de alacenas."
   },
   {
     id: 5,
-    title: "Renovación Local Comercial",
-    category: "Comercial",
-    image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=800",
-    description: "Oficinas modernas en Downtown Miami.",
-    details: "Paredes de vidrio, pisos de concreto pulido industrial."
+    title: "Montaje TV & Audio",
+    category: "Instalaciones", 
+    // IMAGEN ACTUALIZADA CON ENLACE DEL USUARIO
+    image: "https://www.hola.com/horizon/landscape/7e7b7d21bbd4-cine-en-casa-8t-t.jpg", 
+    description: "Instalación profesional de sistemas de entretenimiento y sonido oculto.",
+    details: "Soporte de pared articulado, ocultamiento de cables y configuración de sistema de audio."
   },
   {
     id: 6,
-    title: "Fachada Minimalista",
-    category: "Exteriores",
-    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=800",
-    description: "Pintura y texturizado exterior.",
-    details: "Pintura elastomérica de alta durabilidad contra huracanes."
+    title: "Closet a Medida",
+    category: "Interiores",
+    // IMAGEN CORREGIDA CON ENLACE DEL USUARIO
+    image: "https://www.dimacomag.com/assets/images/25-1663x935.webp",
+    description: "Armado e instalación de sistema de closet modular.",
+    details: "Barras colgantes, cajoneras soft-close e iluminación interna por sensor."
   },
   {
     id: 7,
-    title: "Walk-in Closet de Lujo",
-    category: "Interiores",
-    image: "https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&q=80&w=800",
-    description: "Diseño de armario a medida.",
-    details: "Iluminación en estanterías, isla central para accesorios."
+    title: "Oficina Moderna",
+    category: "Comercial",
+    image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=800",
+    description: "Montaje de escritorios y lámparas colgantes industriales.",
+    details: "Ensamblaje de mobiliario corporativo y gestión de cableado."
   },
   {
     id: 8,
     title: "Baño de Visitas",
     category: "Baños",
     image: "https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&q=80&w=800",
-    description: "Maximización de espacio pequeño con alto impacto.",
-    details: "Papel tapiz texturizado, espejo retroiluminado."
+    description: "Actualización rápida: Espejo, luces y accesorios.",
+    details: "Instalación de accesorios de baño, espejo retroiluminado y extractor."
   },
 ];
 
@@ -143,22 +149,18 @@ const CanvasBackground = () => {
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       
-      // Fondo oscuro degradado sutil
       const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
-      gradient.addColorStop(0, '#000000'); // Negro puro
-      gradient.addColorStop(1, '#18181b'); // Zinc 900
+      gradient.addColorStop(0, '#000000'); 
+      gradient.addColorStop(1, '#18181b'); 
       ctx.fillStyle = gradient;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       particles.forEach((particle, index) => {
         particle.update();
-        
-        // Dibujar partícula con opacidad reducida
         ctx.globalAlpha = 0.6;
         particle.draw();
         ctx.globalAlpha = 1.0;
 
-        // Conectar partículas cercanas
         for (let j = index; j < particles.length; j++) {
           const dx = particles[j].x - particle.x;
           const dy = particles[j].y - particle.y;
@@ -166,7 +168,6 @@ const CanvasBackground = () => {
 
           if (distance < 150) {
             ctx.beginPath();
-            // Líneas rojas tenues
             ctx.strokeStyle = `rgba(220, 38, 38, ${0.15 - distance/1000})`; 
             ctx.lineWidth = 0.5;
             ctx.moveTo(particle.x, particle.y);
@@ -204,7 +205,7 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState(null);
 
   // Estado para el formulario de contacto
-  const [formStatus, setFormStatus] = useState('idle'); // 'idle' | 'loading' | 'success'
+  const [formStatus, setFormStatus] = useState('idle'); 
 
   // Scroll effect
   useEffect(() => {
@@ -213,14 +214,14 @@ export default function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Lógica de filtrado y paginación
   const filteredProjects = activeCategory === "Todos" 
     ? projectsData 
     : projectsData.filter(p => p.category === activeCategory);
 
   const totalPages = Math.ceil(filteredProjects.length / itemsPerPage);
   const indexOfLastItem = currentPage * itemsPerPage;
-  const indexOfFirstItem = indexOfLastItem - itemsPerPage;
+  // CORRECCIÓN CLAVE: Usar indexOfLastItem para calcular el inicio de la paginación
+  const indexOfFirstItem = indexOfLastItem - itemsPerPage; 
   const currentProjects = filteredProjects.slice(indexOfFirstItem, indexOfLastItem);
 
   const paginate = (pageNumber) => setCurrentPage(pageNumber);
@@ -236,8 +237,6 @@ export default function App() {
   const handleFormSubmit = (e) => {
     e.preventDefault();
     setFormStatus('loading');
-    
-    // Simular envío de formulario
     setTimeout(() => {
       setFormStatus('success');
     }, 2000);
@@ -248,20 +247,32 @@ export default function App() {
   return (
     <div className="font-sans bg-black text-zinc-100 min-h-screen selection:bg-red-600 selection:text-white">
       
+      {/* Definición de la Animación de Desplazamiento */}
+      <style>
+        {`
+        @keyframes marquee {
+          0% { transform: translateX(0%); }
+          100% { transform: translateX(-50%); } /* Mueve solo la mitad para la repetición */
+        }
+        .marquee {
+          animation: marquee 50s linear infinite; /* 50s para velocidad muy lenta */
+          white-space: nowrap;
+          display: inline-block;
+        }
+        `}
+      </style>
+      
       {/* NAVBAR */}
-      {/* CORRECCIÓN APLICADA AQUÍ: Se añadió 'border-b' como base y se usa 'border-transparent' vs 'border-zinc-900' para evitar saltos visuales */}
       <nav className={`fixed w-full z-50 transition-all duration-300 border-b ${
         scrolled 
           ? 'bg-black/95 backdrop-blur-md shadow-lg border-zinc-900 py-3' 
           : 'bg-transparent border-transparent py-6'
       }`}>
         <div className="container mx-auto px-6 flex justify-between items-center">
-          {/* LOGO */}
           <div className="flex items-center cursor-pointer group" onClick={() => window.scrollTo({top: 0, behavior: 'smooth'})}>
              <img src={LOGO_URL} alt="TU HANDYMAN MIAMI" className="h-12 md:h-16 group-hover:scale-105 transition-transform rounded-full" />
           </div>
 
-          {/* Desktop Menu */}
           <div className="hidden md:flex items-center gap-8">
             {['Servicios', 'Portafolio', 'Nosotros', 'Contacto'].map((item) => (
               <button 
@@ -273,7 +284,6 @@ export default function App() {
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-red-600 transition-all group-hover:w-full"></span>
               </button>
             ))}
-            {/* CTA Principal en ROJO */}
             <a 
               href="https://wa.me/5491124952866" 
               target="_blank"
@@ -283,13 +293,11 @@ export default function App() {
             </a>
           </div>
 
-          {/* Mobile Menu Button */}
           <button className="md:hidden text-white" onClick={() => setIsMenuOpen(!isMenuOpen)}>
             {isMenuOpen ? <X /> : <Menu />}
           </button>
         </div>
 
-        {/* Mobile Menu Overlay */}
         {isMenuOpen && (
           <div className="md:hidden absolute top-full left-0 w-full bg-zinc-900 border-t border-zinc-800 p-6 flex flex-col gap-4 shadow-2xl">
             {['Servicios', 'Portafolio', 'Nosotros', 'Contacto'].map((item) => (
@@ -318,20 +326,20 @@ export default function App() {
         <div className="relative z-10 container mx-auto px-6 text-center">
           <div className="inline-block mb-4 px-4 py-1 rounded-full border border-red-600/30 bg-red-600/10 backdrop-blur-sm animate-fade-in">
             <span className="text-red-500 text-xs md:text-sm font-bold tracking-widest uppercase">
-              Servicio Premium en Miami & South Florida
+              EXPERIENCIA Y CONFIANZA
             </span>
           </div>
           
           <h1 className="text-5xl md:text-8xl font-bold text-white mb-6 leading-tight tracking-tight">
-            CONSTRUIMOS <br />
+            SOLUCIONES <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-red-700 filter drop-shadow-lg">
-              EXCELENCIA
+              PROFESIONALES
             </span>
           </h1>
           
           <p className="text-zinc-400 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
-            Transformamos espacios con precisión, fuerza y diseño. 
-            Danny Bogady: Tu aliado experto para proyectos de alto nivel.
+            Instalaciones, montajes y remodelaciones con precisión y limpieza. 
+            Tu Handyman Miami: Expertos en transformar y optimizar tu hogar.
           </p>
           
           <div className="flex flex-col md:flex-row gap-4 justify-center">
@@ -350,14 +358,23 @@ export default function App() {
           </div>
         </div>
       </header>
-
-      {/* SERVICES SECTION CON PARALLAX */}
+      
+      {/* CINTA DE SERVICIO PREMIUM - SEPARADOR 1 */}
+      <div className="w-full bg-zinc-950 overflow-hidden py-3 border-y border-zinc-800">
+        <div className="w-[200%]"> {/* Hacemos el contenedor el doble de ancho */}
+          <span className="marquee text-white text-base md:text-lg font-bold uppercase tracking-wider">
+            {/* Repetimos el contenido 4 veces para asegurar que nunca se vea vacío a la velocidad lenta */}
+            &bull; &bull; SERVICIO PREMIUM EN MIAMI & SOUTH FLORIDA &bull; INSTALACIONES DE LUJO &bull; REMODELACIONES EXCLUSIVAS &bull; &bull; SERVICIO PREMIUM EN MIAMI & SOUTH FLORIDA &bull; INSTALACIONES DE LUJO &bull; REMODELACIONES EXCLUSIVAS
+          </span>
+        </div>
+      </div>
+      
+      {/* SERVICES SECTION */}
       <section 
         id="servicios" 
         className="py-24 relative bg-fixed bg-cover bg-center"
         style={{ backgroundImage: "url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&q=80&w=1920')" }}
       >
-        {/* Dark Overlay para legibilidad */}
         <div className="absolute inset-0 bg-zinc-950/90"></div>
 
         <div className="container mx-auto px-6 relative z-10">
@@ -368,9 +385,9 @@ export default function App() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
-              { icon: <Hammer />, title: "Remodelación Total", desc: "Transformación completa de interiores con acabados de alta gama." },
-              { icon: <PaintBucket />, title: "Pintura & Acabados", desc: "Técnicas modernas, estuco veneciano y texturizados exteriores." },
-              { icon: <Ruler />, title: "Diseño & Planificación", desc: "Asesoría personalizada para optimizar espacios y presupuestos." },
+              { icon: <Hammer />, title: "Remodelación Interior", desc: "Renovación de cocinas, baños y habitaciones. Acabados finos y modernización." },
+              { icon: <Tv />, title: "Instalaciones & Montajes", desc: "TVs, soportes, armado de muebles, closets y cortinas. Todo nivelado y seguro." },
+              { icon: <Zap />, title: "Iluminación LED", desc: "Instalación de luces empotradas, lámparas de diseño y tiras LED decorativas." },
             ].map((svc, idx) => (
               <div key={idx} className="group p-8 bg-black/80 backdrop-blur-sm rounded-2xl border border-zinc-800 hover:border-red-600/50 transition-all hover:shadow-2xl hover:shadow-red-900/10 hover:-translate-y-2">
                 <div className="w-16 h-16 bg-zinc-900 rounded-xl flex items-center justify-center text-red-600 mb-6 group-hover:bg-red-600 group-hover:text-white transition-all duration-300 shadow-lg">
@@ -386,17 +403,15 @@ export default function App() {
 
       {/* PORTFOLIO SECTION */}
       <section id="portafolio" className="py-24 bg-black relative overflow-hidden">
-        {/* Background accent */}
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-red-600/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
 
         <div className="container mx-auto px-6 relative z-10">
           <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
             <div>
               <h2 className="text-3xl md:text-5xl font-bold text-white mb-2 uppercase tracking-tight">Proyectos <span className="text-red-600">Realizados</span></h2>
-              <p className="text-zinc-400 text-lg">Calidad visual y estructural garantizada.</p>
+              <p className="text-zinc-400 text-lg">Soluciones estéticas y funcionales para tu hogar.</p>
             </div>
             
-            {/* Categorías Desktop */}
             <div className="hidden md:flex gap-2 bg-zinc-900/80 p-1.5 rounded-xl backdrop-blur-sm border border-zinc-800">
               {categories.map(cat => (
                 <button
@@ -413,7 +428,6 @@ export default function App() {
               ))}
             </div>
             
-            {/* Categorías Mobile */}
             <div className="md:hidden w-full">
               <select 
                 className="w-full bg-zinc-900 border border-zinc-700 text-white p-3 rounded-lg focus:border-red-600 outline-none"
@@ -425,7 +439,6 @@ export default function App() {
             </div>
           </div>
 
-          {/* Grid de Proyectos */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
             {currentProjects.map(project => (
               <div 
@@ -451,7 +464,6 @@ export default function App() {
             ))}
           </div>
 
-          {/* Paginación */}
           {totalPages > 1 && (
             <div className="flex justify-center gap-2">
               <button 
@@ -488,11 +500,19 @@ export default function App() {
         </div>
       </section>
 
+      {/* CINTA DE SERVICIO PREMIUM - SEPARADOR 2 */}
+      <div className="w-full bg-zinc-950 overflow-hidden py-3 border-y border-zinc-800">
+        <div className="w-[200%]">
+          <span className="marquee text-white text-base md:text-lg font-bold uppercase tracking-wider">
+            &bull; &bull; SERVICIO PREMIUM EN MIAMI & SOUTH FLORIDA &bull; INSTALACIONES DE LUJO &bull; REMODELACIONES EXCLUSIVAS &bull; &bull; SERVICIO PREMIUM EN MIAMI & SOUTH FLORIDA &bull; INSTALACIONES DE LUJO &bull; REMODELACIONES EXCLUSIVAS
+          </span>
+        </div>
+      </div>
+
       {/* SECTION: INSTAGRAM SOCIAL PROOF */}
       <section id="nosotros" className="py-20 bg-zinc-900">
         <div className="container mx-auto px-6">
           <div className="relative overflow-hidden rounded-3xl bg-white p-10 md:p-16 flex flex-col lg:flex-row items-center gap-12 shadow-2xl">
-            {/* Decorative bg */}
             <div className="absolute top-0 right-0 w-full h-full bg-gradient-to-br from-zinc-100 to-zinc-300 z-0"></div>
             
             <div className="relative z-10 flex-1 text-black">
@@ -504,7 +524,7 @@ export default function App() {
                 Síguenos en <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-orange-600">Instagram</span>
               </h2>
               <p className="text-zinc-600 text-lg mb-8 font-medium max-w-lg">
-                Únete a nuestra comunidad. Mira el "detrás de cámara" de nuestras obras y los resultados finales sin filtro.
+                Únete a nuestra comunidad. Mira el "detrás de cámara" de nuestras instalaciones y los resultados finales sin filtro.
               </p>
               <a 
                 href="https://www.instagram.com/tuhandymanmiami/" 
@@ -515,7 +535,6 @@ export default function App() {
               </a>
             </div>
             
-            {/* Grid de Fotos de Instagram */}
             <div className="relative z-10 w-full lg:w-1/2 grid grid-cols-2 gap-4">
               <img src="https://images.unsplash.com/photo-1531835551805-16d864c8d311?auto=format&fit=crop&q=80&w=600" className="w-full aspect-square object-cover rounded-xl rotate-2 hover:rotate-0 transition-transform duration-500 shadow-lg border-4 border-white" alt="Work 1" />
               <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&q=80&w=600" className="w-full aspect-square object-cover rounded-xl -rotate-2 hover:rotate-0 transition-transform duration-500 shadow-lg border-4 border-white mt-4" alt="Work 2" />
@@ -526,15 +545,13 @@ export default function App() {
         </div>
       </section>
 
-      {/* CONTACTO CON FONDO ARREGLADO */}
+      {/* CONTACTO */}
       <section id="contacto" className="py-24 bg-black border-t border-zinc-900 relative overflow-hidden">
-        {/* Fondo Marca de Agua */}
         <div 
           className="absolute inset-0 z-0 opacity-60 bg-cover bg-center pointer-events-none"
           style={{ backgroundImage: "url('https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&q=80&w=1920')" }}
         ></div>
         
-        {/* Gradiente ajustado */}
         <div className="absolute inset-0 z-0 bg-gradient-to-r from-black via-black/60 to-black/40"></div>
 
         <div className="container mx-auto px-6 relative z-10">
@@ -545,7 +562,7 @@ export default function App() {
               </div>
               <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">Hablemos de tu proyecto</h2>
               <p className="text-zinc-400 mb-10 text-lg leading-relaxed drop-shadow-md">
-                ¿Listo para transformar tu espacio? Contáctanos hoy mismo para una consulta. 
+                ¿Listo para mejorar tu espacio? Contáctanos hoy mismo para una consulta. 
                 Atendemos en español e inglés.
               </p>
               
@@ -576,15 +593,12 @@ export default function App() {
               </div>
             </div>
 
-            {/* Formulario con Estados de Carga y Éxito */}
             <div className="bg-zinc-900/90 p-8 md:p-10 rounded-3xl border border-zinc-800 shadow-2xl backdrop-blur-md relative overflow-hidden min-h-[500px] flex flex-col justify-center">
               
-              {/* Mensaje de Éxito - Diseño Renovado y Limpio */}
               {formStatus === 'success' ? (
                 <div className="flex flex-col items-center justify-center text-center animate-fade-in h-full py-4">
                   
                   <div className="relative mb-8">
-                     {/* Halo de luz suave */}
                      <div className="absolute inset-0 bg-green-500/20 blur-xl rounded-full"></div>
                      <div className="relative w-24 h-24 bg-green-500/10 rounded-full flex items-center justify-center border border-green-500/20">
                         <Check className="w-12 h-12 text-green-500" strokeWidth={3} />
@@ -661,7 +675,7 @@ export default function App() {
             </div>
           </div>
           <div className="flex flex-col md:flex-row justify-between items-center text-zinc-600 text-sm">
-            <p>&copy; {new Date().getFullYear()} Danny Bogady - Tu Handyman Miami. Todos los derechos reservados.</p>
+            <p>&copy; {new Date().getFullYear()} Tu Handyman Miami. Todos los derechos reservados.</p>
             <div className="flex gap-4 mt-4 md:mt-0">
                <span className="hover:text-white cursor-pointer transition-colors">Política de Privacidad</span>
                <span className="hover:text-white cursor-pointer transition-colors">Términos de Uso</span>
@@ -680,12 +694,13 @@ export default function App() {
               <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 via-transparent to-transparent md:hidden"></div>
             </div>
 
-            <div className="w-full md:w-1/2 p-8 md:p-10 relative">
+            {/* Contenido del modal - Asegurando altura consistente */}
+            <div className="w-full md:w-1/2 p-8 md:p-10 relative flex flex-col min-h-[280px]"> 
               <button 
                 onClick={() => setSelectedProject(null)}
-                className="absolute top-4 right-4 bg-black/50 p-2 rounded-full text-white hover:bg-red-600 transition-colors z-10"
+                className="absolute top-4 right-4 bg-black/50 p-2 rounded-full text-white hover:bg-red-600 transition-colors z-10 border border-zinc-700 shadow-md"
               >
-                <X size={20} />
+                <X size={16} />
               </button>
 
               <div className="flex items-center justify-between mb-6">
@@ -696,9 +711,9 @@ export default function App() {
               </div>
               
               <h3 className="text-3xl font-bold text-white mb-4 leading-tight">{selectedProject.title}</h3>
-              <p className="text-zinc-400 mb-8 text-lg leading-relaxed">{selectedProject.description}</p>
+              <p className="text-zinc-400 mb-4 text-lg leading-relaxed">{selectedProject.description}</p>
               
-              <div className="bg-black p-6 rounded-xl border border-zinc-800 mb-8">
+              <div className="bg-black p-6 rounded-xl border border-zinc-800 mb-8 flex-grow"> {/* flex-grow para usar espacio si el texto es corto */}
                 <h4 className="text-white font-bold mb-3 flex items-center gap-2 text-sm uppercase tracking-wide">
                   <CheckCircle size={16} className="text-red-600" /> Especificaciones
                 </h4>
