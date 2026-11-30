@@ -21,7 +21,7 @@ const proyectos = await Promise.all(
       <h2>Proyectos que hablan por nosotros</h2>
       <p class="bajada">Toca cualquier trabajo para ver los detalles y pedir algo parecido.</p>
     </div>
-    <FiltroTrabajos client:visible proyectos={proyectos} categorias={obtenerCategorias()} />
+    <div class="aparecer"><FiltroTrabajos client:visible proyectos={proyectos} categorias={obtenerCategorias()} /></div>
   </div>
 </section>
 

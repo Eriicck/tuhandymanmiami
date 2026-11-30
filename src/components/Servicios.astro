@@ -1,7 +1,6 @@
 ---
 import Icono from './Icono.astro';
 import { servicios } from '../data/servicios';
-import { linkWhatsapp } from '../data/negocio';
 ---
 <section id="servicios" class="seccion">
   <div class="contenedor">
@@ -10,16 +9,16 @@ import { linkWhatsapp } from '../data/negocio';
       <h2>Lo que hacemos por tu casa</h2>
       <p class="bajada">Desde colgar una TV hasta renovar un baño completo. Cotizamos cada trabajo según lo que necesitas.</p>
     </div>
-    <ul class="grilla">
+    <ul class="grilla escalonar">
       {servicios.map((s) => (
-        <li class="tarjeta aparecer">
+        <li class="tarjeta">
           <span class="icono"><Icono nombre={s.icono} /></span>
           <h3>{s.titulo}</h3>
           <p>{s.texto}</p>
           <ul class="ejemplos">
             {s.ejemplos.map((e) => <li><Icono nombre="check" /> {e}</li>)}
           </ul>
-          <a class="cotizar" href={linkWhatsapp(`Hola, quiero un presupuesto de ${s.titulo.toLowerCase()}.`)} target="_blank" rel="noopener">
+          <a class="cotizar" href="#contacto" data-interes={s.titulo}>
             Cotizar {s.titulo.toLowerCase()} <Icono nombre="flecha" />
           </a>
         </li>

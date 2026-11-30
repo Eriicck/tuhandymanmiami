@@ -3,7 +3,7 @@ import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Icono from '../../components/Icono.astro';
 import { obtenerProyectos, type Proyecto } from '../../data/proyectos';
-import { linkWhatsapp } from '../../data/negocio';
+import { linkInteres } from '../../data/contacto';
 
 export function getStaticPaths() {
   return obtenerProyectos().map((p) => ({ params: { slug: p.slug }, props: { p } }));
@@ -33,8 +33,8 @@ const imgCompartir = await getImage({ src: p.imagen, width: 1200, height: 630, f
         </ul>
 
         <div class="botones">
-          <a class="boton boton-wa" href={linkWhatsapp(`Hola, vi el trabajo "${p.titulo}" en su web y quiero algo parecido.`)} target="_blank" rel="noopener">
-            <Icono nombre="whatsapp" /> Quiero algo así
+          <a class="boton boton-principal" href={linkInteres(p.titulo)}>
+            Quiero algo así <Icono nombre="flecha" />
           </a>
           <a class="boton boton-borde" href="/#trabajos">Ver más trabajos</a>
         </div>
@@ -42,7 +42,7 @@ const imgCompartir = await getImage({ src: p.imagen, width: 1200, height: 630, f
     </div>
 
     {otros.length > 0 && (
-      <section class="otros">
+      <section class="otros aparecer">
         <h2 class="subtitulo">Otros trabajos de {p.categoria.toLowerCase()}</h2>
         <ul>
           {otros.map((o) => (

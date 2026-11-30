@@ -1,0 +1,39 @@
+---
+import { existsSync } from 'node:fs';
+import { getImage } from 'astro:assets';
+import ReelsCarrusel from './ReelsCarrusel.jsx';
+import { reels } from '../data/reels';
+import { obtenerProyectos } from '../data/proyectos';
+import { negocio } from '../data/negocio';
+
+const proyectos = obtenerProyectos();
+
+// Si el video está en public/reels se reproduce en la web; si no, la tarjeta abre Instagram
+// y muestra de fondo una foto de los trabajos.
+const lista = await Promise.all(
+  reels.filter((r) => r.visible !== false).map(async (r, i) => {
+    const tieneVideo = existsSync(`public/reels/${r.video}`);
+    const foto = await getImage({ src: proyectos[i % proyectos.length].imagen, width: 360, height: 640, fit: 'cover', format: 'webp', quality: 60 });
+    return { id: r.id, titulo: r.titulo, instagram: r.instagram, video: tieneVideo ? `/reels/${r.video}` : null, fondo: foto.src };
+  }),
+);
+---
+{lista.length > 0 && (
+  <section class="seccion reels" aria-labelledby="titulo-reels">
+    <div class="contenedor cabecera aparecer">
+      <div>
+        <span class="etiqueta">En acción</span>
+        <h2 id="titulo-reels">Míranos trabajar</h2>
+        <p class="bajada">Videos cortos de instalaciones y trabajos terminados, tal como los subimos a Instagram.</p>
+      </div>
+      <a class="boton boton-borde" href={negocio.redes.instagram} target="_blank" rel="noopener">Ver más en Instagram</a>
+    </div>
+    <div class="aparecer"><ReelsCarrusel client:visible reels={lista} /></div>
+  </section>
+)}
+
+<style>
+  .reels { overflow: hidden; }
+  .cabecera { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.25rem 2rem; margin-bottom: clamp(1.5rem, 4vw, 2.5rem); }
+  .cabecera .bajada { margin: 0; }
+</style>

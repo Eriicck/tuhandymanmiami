@@ -54,12 +54,28 @@ const urlImagen = new URL(imagen, Astro.site);
     <WhatsappFlotante />
 
     <script>
-      // Animación de entrada: muestra cada bloque .aparecer cuando entra en pantalla.
-      const bloques = document.querySelectorAll('.aparecer');
+      import { irAlContacto } from '../data/contacto';
+
+      // Botones "Quiero algo así" / "Cotizar": llevan al formulario con el tema ya cargado.
+      document.addEventListener('click', (e) => {
+        const boton = (e.target as HTMLElement).closest<HTMLElement>('[data-interes]');
+        if (!boton || !document.getElementById('contacto')) return;
+        e.preventDefault();
+        irAlContacto(boton.dataset.interes || '');
+      });
+
+      // El formulario nunca se envía "a la antigua" (eso pondría los datos en la dirección de la página).
+      // Lo maneja React; si todavía no cargó, el botón simplemente espera.
+      document.addEventListener('submit', (e) => {
+        if ((e.target as HTMLElement).matches('form.fc')) e.preventDefault();
+      });
+
+      // Animación de entrada: muestra cada bloque cuando entra en pantalla.
+      const bloques = document.querySelectorAll('.aparecer, .desde-izq, .desde-der, .escalonar');
       if ('IntersectionObserver' in window) {
         const obs = new IntersectionObserver((entradas) => {
           for (const e of entradas) if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
-        }, { rootMargin: '0px 0px -10% 0px' });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
         bloques.forEach((b) => obs.observe(b));
       } else {
         bloques.forEach((b) => b.classList.add('visible'));

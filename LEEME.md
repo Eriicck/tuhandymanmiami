@@ -8,11 +8,16 @@
 | Trabajos del portafolio (texto y fotos) | `src/data/proyectos.ts`    |
 | Servicios                               | `src/data/servicios.ts`    |
 | Fotos                                   | carpeta `src/assets/fotos` |
+| Reels (videos)                          | `src/data/reels.ts` + videos en `public/reels` |
 | Colores y tipografía                    | `src/styles/global.css`    |
 | Dirección final de la web               | archivo `.env`             |
 
 Para agregar un trabajo: copia una foto en `src/assets/fotos`, copia un bloque `{ ... }` en
 `proyectos.ts` y cambia sus datos. La web arma sola su página y su categoría.
+
+Para que un reel se vea dentro de la web: descárgalo de Instagram y guárdalo en `public/reels`
+con el nombre que figura en `reels.ts` (ej. `reel-1.mp4`). Mientras no esté, la tarjeta abre Instagram.
+Conviene que cada video pese menos de 8 MB.
 
 ## 1. Verla en tu computadora
 
@@ -29,7 +34,7 @@ npm install
 npm run dev
 ```
 
-Abre en el navegador la dirección que aparece (normalmente http://localhost:4321).
+Abre en el navegador http://localhost:4330 (si ese número está ocupado, la terminal te muestra otro).
 Para apagarla: `Ctrl + C` en esa terminal.
 
 ## 2. Publicarla en Netlify

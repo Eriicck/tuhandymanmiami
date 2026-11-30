@@ -46,7 +46,7 @@ p { margin: 0 0 1rem; }
 :focus-visible { outline: 3px solid var(--naranja-texto); outline-offset: 3px; border-radius: 0.25rem; }
 
 .contenedor { width: 100%; max-width: var(--ancho); margin-inline: auto; padding-inline: var(--gutter); }
-.seccion { padding-block: var(--seccion); }
+.seccion { padding-block: var(--seccion); overflow-x: clip; }
 .etiqueta { display: inline-block; color: var(--naranja-texto); font-weight: 700; font-size: 0.8125rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.75rem; }
 .bajada { font-size: 1.0625rem; max-width: 40rem; color: var(--gris-400); }
 .titulo-seccion { margin-bottom: clamp(2rem, 4vw, 3rem); }
@@ -68,9 +68,33 @@ p { margin: 0 0 1rem; }
 .boton-borde:hover { border-color: var(--naranja-texto); }
 .boton-ancho { width: 100%; }
 
-/* ── Animación de entrada al hacer scroll ──────────────────── */
-/* Solo se activa si hay JavaScript (clase .js) y el usuario no pidió reducir movimiento. */
+/* ── Animaciones al hacer scroll ───────────────────────────── */
+/* Solo se activan si hay JavaScript (clase .js) y el usuario no pidió reducir movimiento.
+   Sin JavaScript todo se ve normal, quieto.
+   .aparecer        → sube y aparece
+   .desde-izq/.desde-der → entra desde el costado
+   .escalonar       → sus hijos aparecen uno detrás de otro */
 @media (prefers-reduced-motion: no-preference) {
-  .js .aparecer { opacity: 0; transform: translateY(1.25rem); transition: opacity .5s ease-out, transform .5s ease-out; }
-  .js .aparecer.visible { opacity: 1; transform: none; }
+  .js .aparecer, .js .desde-izq, .js .desde-der, .js .escalonar > * {
+    opacity: 0;
+    transition: opacity .55s cubic-bezier(.2,.7,.2,1), transform .55s cubic-bezier(.2,.7,.2,1);
+    transition-delay: calc(var(--d, 0) * 90ms);
+  }
+  .js .aparecer, .js .escalonar > *, .js .desde-izq, .js .desde-der { transform: translateY(1.5rem); }
+  /* De costado solo en pantallas grandes (en el celu correría la página hacia los lados) */
+  @media (min-width: 56rem) {
+    .js .desde-izq { transform: translateX(-2rem); }
+    .js .desde-der { transform: translateX(2rem); }
+  }
+  .js .escalonar > :nth-child(2) { --d: 1; }
+  .js .escalonar > :nth-child(3) { --d: 2; }
+  .js .escalonar > :nth-child(4) { --d: 3; }
+  .js .escalonar > :nth-child(n + 5) { --d: 4; }
+  .js .visible:is(.aparecer, .desde-izq, .desde-der), .js .escalonar.visible > * { opacity: 1; transform: none; }
+
+  /* Fotos que se mueven apenas con el scroll (solo navegadores que lo soportan) */
+  @supports (animation-timeline: view()) {
+    .paralaje { animation: paralaje linear both; animation-timeline: view(); animation-range: cover; }
+    @keyframes paralaje { from { transform: translateY(-4%) scale(1.08); } to { transform: translateY(4%) scale(1.08); } }
+  }
 }

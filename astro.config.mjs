@@ -9,4 +9,6 @@ export default defineConfig({
   site: process.env.PUBLIC_SITE_URL || 'https://tuhandymanmiami.netlify.app',
   integrations: [react(), sitemap({ filter: (url) => !url.includes('/404') })],
   build: { inlineStylesheets: 'always' },
+  // Puerto propio para no chocar con otros proyectos abiertos (4321 lo usa otra web).
+  server: { port: 4330 },
 });

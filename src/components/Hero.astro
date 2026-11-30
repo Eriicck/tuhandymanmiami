@@ -1,51 +1,108 @@
 ---
 import { Image } from 'astro:assets';
-import foto from '../assets/fotos/penthouse-brickell.jpg';
+import principal from '../assets/fotos/penthouse-brickell.jpg';
+import secundaria from '../assets/fotos/iluminacion-exterior.jpg';
 import Icono from './Icono.astro';
-import { linkWhatsapp } from '../data/negocio';
 ---
 <section class="hero" aria-labelledby="titulo-hero">
-  <Image
-    src={foto} alt="" class="fondo" loading="eager" fetchpriority="high"
-    widths={[640, 960, 1280, 1600]} sizes="100vw" format="webp" quality={70}
-  />
-  <div class="contenedor contenido">
-    <p class="etiqueta">Miami · Brickell · Coral Gables</p>
-    <h1 id="titulo-hero">Tu handyman de confianza en Miami</h1>
-    <p class="frase">
-      Instalaciones, montajes, iluminación LED y remodelaciones. Trabajo prolijo, limpio y a tiempo.
-    </p>
-    <div class="botones">
-      <a class="boton boton-principal" href="#contacto">Pedir presupuesto <Icono nombre="flecha" /></a>
-      <a class="boton boton-wa" href={linkWhatsapp()} target="_blank" rel="noopener">
-        <Icono nombre="whatsapp" /> Escribir por WhatsApp
-      </a>
+  <div class="contenedor grilla">
+    <div class="texto">
+      <p class="etiqueta entra" style="--d: 0">Handyman en Miami y South Florida</p>
+      <h1 id="titulo-hero" class="entra" style="--d: 1">
+        Arreglos, montajes y remodelaciones <span>sin vueltas</span>
+      </h1>
+      <p class="frase entra" style="--d: 2">
+        Instalamos, montamos y renovamos tu casa con trabajo prolijo y limpio. Te cotizamos por WhatsApp.
+      </p>
+      <div class="botones entra" style="--d: 3">
+        <a class="boton boton-principal" href="#contacto">Pedir presupuesto <Icono nombre="flecha" /></a>
+      </div>
+      <ul class="sellos entra" style="--d: 4">
+        <li><Icono nombre="check" /> Español e inglés</li>
+        <li><Icono nombre="check" /> Presupuesto por escrito</li>
+        <li><Icono nombre="check" /> Todo limpio al terminar</li>
+      </ul>
     </div>
-    <ul class="sellos">
-      <li><Icono nombre="check" /> Atención en español e inglés</li>
-      <li><Icono nombre="check" /> Miami y South Florida</li>
-    </ul>
+
+    <div class="fotos" aria-hidden="true">
+      <Image
+        src={principal} alt="" class="foto-principal" loading="eager" fetchpriority="high"
+        widths={[480, 720, 960, 1280]} sizes="(min-width: 56rem) 40vw, 100vw" format="webp" quality={70}
+      />
+      <Image
+        src={secundaria} alt="" class="foto-chica"
+        widths={[280, 420]} sizes="14rem" format="webp" quality={65}
+      />
+      <p class="burbuja"><Icono nombre="rayo" /> Iluminación LED, TV, closets, baños y cocinas</p>
+    </div>
   </div>
 </section>
 
 <style>
   .hero {
-    position: relative; isolation: isolate; display: flex; align-items: center;
-    min-height: min(100svh, 52rem);
-    padding-block: calc(var(--alto-header) + 2rem) 3rem;
+    position: relative; isolation: isolate; overflow: clip;
+    display: flex; align-items: center;
+    min-height: 100svh;
+    padding-block: calc(var(--alto-header) + clamp(1rem, 4svh, 2.5rem)) clamp(1.5rem, 5svh, 3rem);
+    background:
+      radial-gradient(60rem 40rem at 85% 10%, rgb(248 48 0 / 0.16), transparent 60%),
+      radial-gradient(40rem 30rem at 0% 100%, rgb(248 48 0 / 0.08), transparent 60%),
+      var(--negro);
   }
-  .fondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-  .hero::before {
-    content: ''; position: absolute; inset: 0; z-index: -1;
-    background: linear-gradient(90deg, rgb(10 10 10 / 0.92) 0%, rgb(10 10 10 / 0.75) 55%, rgb(10 10 10 / 0.45) 100%),
-                linear-gradient(0deg, var(--negro) 0%, transparent 30%);
+  .grilla { display: grid; gap: 2.5rem; align-items: center; }
+  .texto { position: relative; z-index: 1; }
+
+  h1 {
+    font-size: clamp(2.125rem, min(4.4vw, 7.5svh) + 0.75rem, 3.75rem);
+    max-width: 16ch; margin-bottom: clamp(0.75rem, 2svh, 1.25rem);
   }
-  .contenido { max-width: var(--ancho); }
-  h1 { max-width: 14ch; margin-bottom: 1rem; }
-  .frase { font-size: clamp(1.0625rem, 0.5vw + 1rem, 1.25rem); color: var(--gris-300); max-width: 34rem; margin-bottom: 2rem; }
+  h1 span { color: var(--naranja-texto); }
+  .frase { font-size: clamp(1rem, 0.4vw + 0.9rem, 1.1875rem); color: var(--gris-300); max-width: 32rem; margin-bottom: clamp(1.25rem, 4svh, 2rem); }
   .botones { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-  .sellos { list-style: none; padding: 0; margin: 1.75rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: 0.9375rem; color: var(--gris-300); }
-  .sellos li { display: flex; align-items: center; gap: 0.5rem; }
-  .sellos :global(svg) { width: 1.125rem; height: 1.125rem; color: var(--naranja-texto); }
-  @media (max-width: 30rem) { .botones .boton { width: 100%; } }
+  .sellos { list-style: none; padding: 0; margin: clamp(1.25rem, 3.5svh, 2rem) 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.9375rem; }
+  .sellos li { display: flex; align-items: center; gap: 0.4rem; color: var(--gris-300); }
+  .sellos :global(svg) { width: 1.05rem; height: 1.05rem; color: var(--naranja-texto); }
+
+  /* Celular y tablet: la foto va de fondo, oscurecida, detrás del texto */
+  .fotos { position: absolute; inset: 0; z-index: -1; }
+  .foto-principal { width: 100%; height: 100%; object-fit: cover; opacity: 0.45; }
+  .fotos::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(10 10 10 / 0.35), rgb(10 10 10 / 0.75) 55%, var(--negro) 98%); }
+  .foto-chica, .burbuja { display: none; }
+
+  /* PC: texto a la izquierda, fotos enmarcadas a la derecha */
+  @media (min-width: 56rem) {
+    .grilla { grid-template-columns: 1.05fr 0.95fr; gap: clamp(2rem, 5vw, 4.5rem); }
+    .fotos { position: relative; inset: auto; z-index: 0; justify-self: end; width: 100%; max-width: 30rem; }
+    .fotos::after { display: none; }
+    .foto-principal {
+      opacity: 1; width: 100%;
+      height: min(calc(100svh - var(--alto-header) - 7rem), 34rem); min-height: 20rem;
+      border-radius: 1.5rem; box-shadow: 0 2rem 4rem rgb(0 0 0 / 0.5);
+    }
+    .foto-chica {
+      display: block; position: absolute; left: -2.5rem; bottom: -1.5rem;
+      width: clamp(9rem, 14vw, 13rem); aspect-ratio: 4 / 3; object-fit: cover;
+      border-radius: 1rem; border: 0.3rem solid var(--negro); box-shadow: 0 1rem 2rem rgb(0 0 0 / 0.5);
+    }
+    .burbuja {
+      display: flex; align-items: center; gap: 0.5rem; position: absolute; top: 1.5rem; right: -1rem; max-width: 15rem; margin: 0;
+      padding: 0.75rem 1rem; border-radius: 1rem; background: rgb(20 20 20 / 0.9); backdrop-filter: blur(8px);
+      border: 1px solid var(--gris-700); color: var(--blanco); font-size: 0.875rem; font-weight: 600; line-height: 1.3;
+    }
+    .burbuja :global(svg) { width: 1.25rem; height: 1.25rem; color: var(--naranja-texto); flex: none; }
+  }
+  @media (min-width: 56rem) and (prefers-reduced-motion: no-preference) {
+    .fotos { animation: aparecer-foto 0.8s cubic-bezier(.2,.7,.2,1) 0.15s both; }
+    @keyframes aparecer-foto { from { opacity: 0; transform: scale(0.97); } }
+  }
+  @media (min-width: 56rem) and (max-height: 40rem) {
+    .sellos { display: none; }
+  }
+  @media (max-width: 30rem) { .botones .boton { flex: 1 1 100%; } }
+
+  /* Entrada suave al cargar */
+  @media (prefers-reduced-motion: no-preference) {
+    .entra { animation: subir 0.5s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--d) * 60ms); }
+    @keyframes subir { from { opacity: 0; transform: translateY(1rem); } }
+  }
 </style>
