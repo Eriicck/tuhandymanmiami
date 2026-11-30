@@ -1,0 +1,30 @@
+---
+import { getImage } from 'astro:assets';
+import FiltroTrabajos from './FiltroTrabajos.jsx';
+import { obtenerProyectos, obtenerCategorias } from '../data/proyectos';
+
+// Prepara las fotos en webp y en dos tamaños antes de pasarlas al filtro.
+const proyectos = await Promise.all(
+  obtenerProyectos().map(async (p) => {
+    const img = await getImage({ src: p.imagen, widths: [480, 800], sizes: '(min-width: 56rem) 33vw, (min-width: 36rem) 50vw, 100vw', format: 'webp', quality: 70 });
+    return {
+      id: p.id, slug: p.slug, titulo: p.titulo, categoria: p.categoria, descripcion: p.descripcion, alt: p.alt,
+      img: { src: img.src, srcset: img.srcSet.attribute, sizes: img.attributes.sizes as string },
+    };
+  }),
+);
+---
+<section id="trabajos" class="seccion trabajos">
+  <div class="contenedor">
+    <div class="titulo-seccion aparecer">
+      <span class="etiqueta">Trabajos realizados</span>
+      <h2>Proyectos que hablan por nosotros</h2>
+      <p class="bajada">Toca cualquier trabajo para ver los detalles y pedir algo parecido.</p>
+    </div>
+    <FiltroTrabajos client:visible proyectos={proyectos} categorias={obtenerCategorias()} />
+  </div>
+</section>
+
+<style>
+  .trabajos { background: var(--gris-900); }
+</style>

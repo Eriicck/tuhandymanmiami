@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/fotos/logo-claro.png';
+import Icono from './Icono.astro';
+import { negocio, linkWhatsapp } from '../data/negocio';
+const anio = new Date().getFullYear();
+---
+<footer class="pie">
+  <div class="contenedor columnas">
+    <div>
+      <Image src={logo} alt="Tu Handyman Miami" width={96} height={57} />
+      <p class="lema">Instalaciones, montajes y remodelaciones en Miami y South Florida.</p>
+    </div>
+    <div>
+      <h2 class="titulo-pie">Contacto</h2>
+      <ul>
+        <li><a href={linkWhatsapp()} target="_blank" rel="noopener"><Icono nombre="whatsapp" /> WhatsApp</a></li>
+        <li><a href={`tel:${negocio.telefonoLink}`}><Icono nombre="telefono" /> {negocio.telefonoVisible}</a></li>
+        <li><a href={negocio.redes.instagram} target="_blank" rel="noopener"><Icono nombre="instagram" /> Instagram</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="titulo-pie">Información</h2>
+      <ul>
+        <li><a href="/privacidad">Política de privacidad</a></li>
+        <li><a href="/terminos">Términos y condiciones</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="contenedor copy">© {anio} {negocio.nombre}. Todos los derechos reservados.</p>
+</footer>
+
+<style>
+  .pie { border-top: 1px solid var(--gris-800); padding-block: 3rem 5.5rem; font-size: 0.9375rem; }
+  .columnas { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+  .pie img { width: 6rem; margin-bottom: 1rem; }
+  .lema { color: var(--gris-400); max-width: 18rem; }
+  .titulo-pie { font-size: 1rem; margin-bottom: 0.5rem; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  ul a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; text-decoration: none; color: var(--gris-300); }
+  ul a:hover { color: var(--naranja-texto); }
+  ul :global(svg) { width: 1.125rem; height: 1.125rem; }
+  .copy { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--gris-800); color: var(--gris-400); font-size: 0.875rem; }
+</style>

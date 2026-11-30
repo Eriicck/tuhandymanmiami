@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import { linkWhatsapp } from '../data/negocio';
+---
+<Base titulo="Página no encontrada" descripcion="La página que buscas no existe." noIndexar>
+  <section class="contenedor error">
+    <p class="codigo" aria-hidden="true">404</p>
+    <h1>Esta página no existe</h1>
+    <p class="bajada">Puede que el link esté mal escrito o que la página se haya movido. Lo que buscas seguro está en el inicio.</p>
+    <div class="botones">
+      <a class="boton boton-principal" href="/">Volver al inicio</a>
+      <a class="boton boton-borde" href={linkWhatsapp()} target="_blank" rel="noopener"><Icono nombre="whatsapp" /> Escribir por WhatsApp</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .error { min-height: 80svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-block: calc(var(--alto-header) + 2rem) 3rem; }
+  .codigo { font-size: clamp(4rem, 12vw, 7rem); font-weight: 800; color: var(--naranja); line-height: 1; margin-bottom: 1rem; font-stretch: 85%; }
+  .botones { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+</style>

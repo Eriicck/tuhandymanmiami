@@ -1,0 +1,83 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/fotos/logo-claro.png';
+import Icono from './Icono.astro';
+import { linkWhatsapp } from '../data/negocio';
+
+const enlaces = [
+  { texto: 'Servicios', href: '/#servicios' },
+  { texto: 'Trabajos', href: '/#trabajos' },
+  { texto: 'Cómo trabajamos', href: '/#como-trabajamos' },
+  { texto: 'Contacto', href: '/#contacto' },
+];
+---
+<header class="header">
+  <div class="contenedor barra">
+    <a href="/" class="marca" aria-label="Tu Handyman Miami, ir al inicio">
+      <Image src={logo} alt="" width={88} height={52} loading="eager" />
+    </a>
+
+    <nav aria-label="Principal">
+      <button class="abrir" aria-expanded="false" aria-controls="menu" type="button">
+        <span class="solo-lectores">Abrir menú</span>
+        <Icono nombre="menu" class="i-menu" />
+        <Icono nombre="cerrar" class="i-cerrar" />
+      </button>
+      <ul id="menu" class="menu">
+        {enlaces.map((e) => <li><a href={e.href}>{e.texto}</a></li>)}
+        <li class="cta-menu">
+          <a class="boton boton-principal" href={linkWhatsapp()} target="_blank" rel="noopener">Pedir presupuesto</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const boton = document.querySelector<HTMLButtonElement>('.abrir');
+  const menu = document.getElementById('menu');
+  const cerrar = () => { boton?.setAttribute('aria-expanded', 'false'); menu?.classList.remove('abierto'); };
+  boton?.addEventListener('click', () => {
+    const abierto = boton.getAttribute('aria-expanded') === 'true';
+    boton.setAttribute('aria-expanded', String(!abierto));
+    menu?.classList.toggle('abierto', !abierto);
+  });
+  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', cerrar));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrar(); });
+
+  const header = document.querySelector('.header');
+  const alScroll = () => header?.classList.toggle('con-fondo', window.scrollY > 24);
+  window.addEventListener('scroll', alScroll, { passive: true });
+  alScroll();
+</script>
+
+<style>
+  .header { position: fixed; inset: 0 0 auto; z-index: 50; transition: background-color .3s, box-shadow .3s; }
+  .header.con-fondo, .header:has(.abierto) { background: rgb(10 10 10 / 0.96); box-shadow: 0 1px 0 var(--gris-800); }
+  .barra { display: flex; align-items: center; justify-content: space-between; min-height: var(--alto-header); }
+  .marca { display: flex; align-items: center; min-height: 2.75rem; }
+  .marca img { width: 4.25rem; height: auto; }
+
+  .abrir { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; background: none; border: 0; color: var(--blanco); cursor: pointer; border-radius: var(--radio); }
+  .abrir :global(svg) { width: 1.75rem; height: 1.75rem; }
+  .abrir :global(.i-cerrar), .abrir[aria-expanded='true'] :global(.i-menu) { display: none; }
+  .abrir[aria-expanded='true'] :global(.i-cerrar) { display: block; }
+
+  .menu { list-style: none; margin: 0; padding: 0; }
+  .menu a:not(.boton) { display: flex; align-items: center; min-height: 2.75rem; color: var(--blanco); text-decoration: none; font-weight: 600; }
+  .menu a:not(.boton):hover { color: var(--naranja-texto); }
+
+  @media (max-width: 55.99rem) {
+    .menu { display: none; position: absolute; inset: var(--alto-header) 0 auto; background: rgb(10 10 10 / 0.98); padding: 0.5rem var(--gutter) 1.5rem; border-bottom: 1px solid var(--gris-800); }
+    .menu.abierto { display: block; }
+    .menu li:not(.cta-menu) { border-bottom: 1px solid var(--gris-800); }
+    .menu a:not(.boton) { min-height: 3.25rem; font-size: 1.0625rem; }
+    .cta-menu { margin-top: 1rem; }
+    .cta-menu .boton { width: 100%; }
+  }
+  @media (min-width: 56rem) {
+    .abrir { display: none; }
+    .menu { display: flex; align-items: center; gap: 2rem; }
+    .marca img { width: 5rem; }
+  }
+</style>

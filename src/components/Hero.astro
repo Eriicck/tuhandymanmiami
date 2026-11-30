@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import foto from '../assets/fotos/penthouse-brickell.jpg';
+import Icono from './Icono.astro';
+import { linkWhatsapp } from '../data/negocio';
+---
+<section class="hero" aria-labelledby="titulo-hero">
+  <Image
+    src={foto} alt="" class="fondo" loading="eager" fetchpriority="high"
+    widths={[640, 960, 1280, 1600]} sizes="100vw" format="webp" quality={70}
+  />
+  <div class="contenedor contenido">
+    <p class="etiqueta">Miami · Brickell · Coral Gables</p>
+    <h1 id="titulo-hero">Tu handyman de confianza en Miami</h1>
+    <p class="frase">
+      Instalaciones, montajes, iluminación LED y remodelaciones. Trabajo prolijo, limpio y a tiempo.
+    </p>
+    <div class="botones">
+      <a class="boton boton-principal" href="#contacto">Pedir presupuesto <Icono nombre="flecha" /></a>
+      <a class="boton boton-wa" href={linkWhatsapp()} target="_blank" rel="noopener">
+        <Icono nombre="whatsapp" /> Escribir por WhatsApp
+      </a>
+    </div>
+    <ul class="sellos">
+      <li><Icono nombre="check" /> Atención en español e inglés</li>
+      <li><Icono nombre="check" /> Miami y South Florida</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative; isolation: isolate; display: flex; align-items: center;
+    min-height: min(100svh, 52rem);
+    padding-block: calc(var(--alto-header) + 2rem) 3rem;
+  }
+  .fondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .hero::before {
+    content: ''; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(90deg, rgb(10 10 10 / 0.92) 0%, rgb(10 10 10 / 0.75) 55%, rgb(10 10 10 / 0.45) 100%),
+                linear-gradient(0deg, var(--negro) 0%, transparent 30%);
+  }
+  .contenido { max-width: var(--ancho); }
+  h1 { max-width: 14ch; margin-bottom: 1rem; }
+  .frase { font-size: clamp(1.0625rem, 0.5vw + 1rem, 1.25rem); color: var(--gris-300); max-width: 34rem; margin-bottom: 2rem; }
+  .botones { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .sellos { list-style: none; padding: 0; margin: 1.75rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: 0.9375rem; color: var(--gris-300); }
+  .sellos li { display: flex; align-items: center; gap: 0.5rem; }
+  .sellos :global(svg) { width: 1.125rem; height: 1.125rem; color: var(--naranja-texto); }
+  @media (max-width: 30rem) { .botones .boton { width: 100%; } }
+</style>

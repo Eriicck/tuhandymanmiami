@@ -1,0 +1,74 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsappFlotante from '../components/WhatsappFlotante.astro';
+import { negocio } from '../data/negocio';
+
+interface Props { titulo?: string; descripcion?: string; imagen?: string; noIndexar?: boolean }
+const {
+  titulo,
+  descripcion = negocio.descripcion,
+  imagen = '/compartir.jpg',
+  noIndexar = false,
+} = Astro.props;
+
+const tituloCompleto = titulo ? `${titulo} | ${negocio.nombre}` : `${negocio.nombre} | ${negocio.rubro}`;
+const urlCanonica = new URL(Astro.url.pathname, Astro.site);
+const urlImagen = new URL(imagen, Astro.site);
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={urlCanonica} />
+    {noIndexar && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#0a0a0a" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Vista previa al compartir (WhatsApp, Instagram, Facebook) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_US" />
+    <meta property="og:site_name" content={negocio.nombre} />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={urlCanonica} />
+    <meta property="og:image" content={urlImagen} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <Header />
+    <main id="contenido">
+      <slot />
+    </main>
+    <Footer />
+    <WhatsappFlotante />
+
+    <script>
+      // Animación de entrada: muestra cada bloque .aparecer cuando entra en pantalla.
+      const bloques = document.querySelectorAll('.aparecer');
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entradas) => {
+          for (const e of entradas) if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+        }, { rootMargin: '0px 0px -10% 0px' });
+        bloques.forEach((b) => obs.observe(b));
+      } else {
+        bloques.forEach((b) => b.classList.add('visible'));
+      }
+    </script>
+  </body>
+</html>
+
+<style>
+  .saltar { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: var(--blanco); color: var(--negro); padding: 0.75rem 1rem; border-radius: var(--radio); font-weight: 700; }
+  .saltar:focus { top: 1rem; }
+</style>

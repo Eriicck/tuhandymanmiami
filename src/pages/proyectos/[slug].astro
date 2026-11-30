@@ -1,0 +1,80 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Icono from '../../components/Icono.astro';
+import { obtenerProyectos, type Proyecto } from '../../data/proyectos';
+import { linkWhatsapp } from '../../data/negocio';
+
+export function getStaticPaths() {
+  return obtenerProyectos().map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+
+const { p } = Astro.props as { p: Proyecto };
+const otros = obtenerProyectos().filter((o) => o.id !== p.id && o.categoria === p.categoria).slice(0, 2);
+const imgCompartir = await getImage({ src: p.imagen, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 75 });
+---
+<Base titulo={p.titulo} descripcion={`${p.descripcion} Trabajo de ${p.categoria.toLowerCase()} en Miami. Pide un presupuesto por WhatsApp.`} imagen={imgCompartir.src}>
+  <article class="contenedor proyecto">
+    <nav aria-label="Ruta" class="ruta">
+      <a href="/">Inicio</a> <span aria-hidden="true">/</span> <a href="/#trabajos">Trabajos</a> <span aria-hidden="true">/</span> <span>{p.titulo}</span>
+    </nav>
+
+    <div class="columnas">
+      <Image src={p.imagen} alt={p.alt} widths={[480, 800, 1200]} sizes="(min-width: 56rem) 55vw, 100vw" format="webp" quality={72} loading="eager" fetchpriority="high" class="foto" />
+
+      <div>
+        <span class="etiqueta">{p.categoria}{p.zona && ` · ${p.zona}`}</span>
+        <h1>{p.titulo}</h1>
+        <p class="bajada">{p.descripcion}</p>
+
+        <h2 class="subtitulo">Qué incluyó</h2>
+        <ul class="detalles">
+          {p.detalles.map((d) => <li><Icono nombre="check" /> {d}</li>)}
+        </ul>
+
+        <div class="botones">
+          <a class="boton boton-wa" href={linkWhatsapp(`Hola, vi el trabajo "${p.titulo}" en su web y quiero algo parecido.`)} target="_blank" rel="noopener">
+            <Icono nombre="whatsapp" /> Quiero algo así
+          </a>
+          <a class="boton boton-borde" href="/#trabajos">Ver más trabajos</a>
+        </div>
+      </div>
+    </div>
+
+    {otros.length > 0 && (
+      <section class="otros">
+        <h2 class="subtitulo">Otros trabajos de {p.categoria.toLowerCase()}</h2>
+        <ul>
+          {otros.map((o) => (
+            <li>
+              <a href={`/proyectos/${o.slug}`}>
+                <Image src={o.imagen} alt={o.alt} widths={[320, 560]} sizes="(min-width: 36rem) 50vw, 100vw" format="webp" quality={65} />
+                <span>{o.titulo}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </article>
+</Base>
+
+<style>
+  .proyecto { padding-block: calc(var(--alto-header) + 1.5rem) var(--seccion); }
+  .ruta { font-size: 0.875rem; color: var(--gris-400); margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .ruta a { color: var(--gris-300); }
+  .columnas { display: grid; gap: 2rem; align-items: start; }
+  .foto { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 1rem; }
+  .subtitulo { font-size: 1.125rem; margin-top: 1.5rem; }
+  .detalles { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; gap: 0.5rem; }
+  .detalles li { display: flex; gap: 0.625rem; align-items: center; color: var(--blanco); }
+  .detalles :global(svg) { width: 1.125rem; height: 1.125rem; color: var(--naranja-texto); flex: none; }
+  .botones { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .otros { margin-top: var(--seccion); }
+  .otros ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+  .otros a { display: block; text-decoration: none; color: var(--blanco); font-weight: 700; }
+  .otros img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radio); margin-bottom: 0.625rem; }
+  .otros a:hover span { color: var(--naranja-texto); }
+  @media (min-width: 56rem) { .columnas { grid-template-columns: 1.2fr 1fr; gap: 3rem; } }
+  @media (max-width: 30rem) { .botones .boton { width: 100%; } }
+</style>

@@ -1,0 +1,22 @@
+---
+import TextoLegal from '../components/TextoLegal.astro';
+import { negocio, linkWhatsapp } from '../data/negocio';
+---
+<TextoLegal titulo="Política de privacidad" descripcion={`Cómo ${negocio.nombre} usa los datos que nos envías.`} actualizado="30 de noviembre de 2026">
+  <p>En {negocio.nombre} cuidamos tus datos. Esta página explica qué información recibimos y para qué la usamos.</p>
+
+  <h2>Qué datos recibimos</h2>
+  <p>Solo los que tú nos envías por WhatsApp o con el formulario: nombre, teléfono, zona, el servicio que necesitas y, si quieres, fotos o detalles del trabajo.</p>
+
+  <h2>Para qué los usamos</h2>
+  <p>Únicamente para responder tu consulta, pasarte un presupuesto y coordinar el trabajo. No vendemos ni compartimos tus datos con terceros para publicidad.</p>
+
+  <h2>Dónde se guardan</h2>
+  <p>Esta web no guarda tus datos: el formulario arma un mensaje y lo envía por WhatsApp. La conversación queda en WhatsApp, que tiene su propia política de privacidad.</p>
+
+  <h2>Cookies</h2>
+  <p>Esta web no usa cookies de publicidad ni de seguimiento.</p>
+
+  <h2>Tus derechos</h2>
+  <p>Puedes pedirnos en cualquier momento que borremos tus datos o la conversación. Escríbenos por <a href={linkWhatsapp('Hola, quiero pedir que borren mis datos.')} target="_blank" rel="noopener">WhatsApp</a> o al {negocio.telefonoVisible}.</p>
+</TextoLegal>

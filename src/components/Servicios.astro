@@ -1,0 +1,43 @@
+---
+import Icono from './Icono.astro';
+import { servicios } from '../data/servicios';
+import { linkWhatsapp } from '../data/negocio';
+---
+<section id="servicios" class="seccion">
+  <div class="contenedor">
+    <div class="titulo-seccion aparecer">
+      <span class="etiqueta">Servicios</span>
+      <h2>Lo que hacemos por tu casa</h2>
+      <p class="bajada">Desde colgar una TV hasta renovar un baño completo. Cotizamos cada trabajo según lo que necesitas.</p>
+    </div>
+    <ul class="grilla">
+      {servicios.map((s) => (
+        <li class="tarjeta aparecer">
+          <span class="icono"><Icono nombre={s.icono} /></span>
+          <h3>{s.titulo}</h3>
+          <p>{s.texto}</p>
+          <ul class="ejemplos">
+            {s.ejemplos.map((e) => <li><Icono nombre="check" /> {e}</li>)}
+          </ul>
+          <a class="cotizar" href={linkWhatsapp(`Hola, quiero un presupuesto de ${s.titulo.toLowerCase()}.`)} target="_blank" rel="noopener">
+            Cotizar {s.titulo.toLowerCase()} <Icono nombre="flecha" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .grilla { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+  .tarjeta { display: flex; flex-direction: column; padding: 1.75rem; background: var(--gris-900); border: 1px solid var(--gris-800); border-radius: 1rem; }
+  .icono { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: var(--radio); background: rgb(248 48 0 / 0.12); color: var(--naranja-texto); margin-bottom: 1.25rem; }
+  .icono :global(svg) { width: 1.5rem; height: 1.5rem; }
+  .ejemplos { list-style: none; padding: 0; margin: 0 0 1.5rem; display: grid; gap: 0.375rem; font-size: 0.9375rem; }
+  .ejemplos li { display: flex; align-items: center; gap: 0.5rem; }
+  .ejemplos :global(svg) { width: 1rem; height: 1rem; color: var(--naranja-texto); flex: none; }
+  .cotizar { margin-top: auto; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; color: var(--blanco); font-weight: 700; text-decoration: none; }
+  .cotizar:hover { color: var(--naranja-texto); }
+  .cotizar :global(svg) { width: 1.125rem; height: 1.125rem; transition: transform .2s; }
+  .cotizar:hover :global(svg) { transform: translateX(3px); }
+</style>

@@ -1,0 +1,52 @@
+---
+import Icono from './Icono.astro';
+import FormularioContacto from './FormularioContacto.jsx';
+import { negocio } from '../data/negocio';
+import { servicios } from '../data/servicios';
+---
+<section id="contacto" class="seccion contacto">
+  <div class="contenedor columnas">
+    <div class="aparecer">
+      <span class="etiqueta">Contacto</span>
+      <h2>Hablemos de tu proyecto</h2>
+      <p class="bajada">Completa el formulario y se abre WhatsApp con tu mensaje listo para enviar. {negocio.idiomas}</p>
+      <ul class="datos">
+        <li>
+          <Icono nombre="telefono" />
+          <div><span class="dato-titulo">Teléfono</span><a href={`tel:${negocio.telefonoLink}`}>{negocio.telefonoVisible}</a></div>
+        </li>
+        <li>
+          <Icono nombre="ubicacion" />
+          <div><span class="dato-titulo">Zona de trabajo</span>{negocio.zonas.join(', ')}</div>
+        </li>
+        {negocio.horarios && (
+          <li>
+            <Icono nombre="reloj" />
+            <div><span class="dato-titulo">Horarios</span>{negocio.horarios}</div>
+          </li>
+        )}
+      </ul>
+    </div>
+    <div class="caja-form aparecer">
+      <FormularioContacto
+        client:visible
+        whatsapp={negocio.whatsapp}
+        zonas={negocio.zonas}
+        servicios={[...servicios.map((s) => s.titulo), 'Otro']}
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .contacto { background: var(--gris-900); }
+  .columnas { display: grid; gap: 2.5rem; }
+  .datos { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1.25rem; }
+  .datos li { display: flex; gap: 1rem; align-items: flex-start; color: var(--blanco); }
+  .datos :global(svg) { width: 1.5rem; height: 1.5rem; color: var(--naranja-texto); flex: none; margin-top: 0.125rem; }
+  .datos a { color: var(--blanco); font-weight: 700; font-size: 1.125rem; text-decoration: none; display: inline-flex; min-height: 2.75rem; align-items: center; }
+  .datos a:hover { color: var(--naranja-texto); }
+  .dato-titulo { display: block; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gris-400); }
+  .caja-form { background: var(--negro); border: 1px solid var(--gris-800); border-radius: 1rem; padding: clamp(1.25rem, 4vw, 2.25rem); }
+  @media (min-width: 56rem) { .columnas { grid-template-columns: 1fr 1.1fr; gap: 4rem; } }
+</style>

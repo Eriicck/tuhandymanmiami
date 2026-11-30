@@ -1,0 +1,22 @@
+---
+import TextoLegal from '../components/TextoLegal.astro';
+import { negocio } from '../data/negocio';
+---
+<TextoLegal titulo="Términos y condiciones" descripcion={`Condiciones de uso de la web y de los servicios de ${negocio.nombre}.`} actualizado="30 de noviembre de 2026">
+  <p>Al usar esta web y contratar nuestros servicios aceptas estas condiciones.</p>
+
+  <h2>Presupuestos</h2>
+  <p>Cada trabajo se cotiza por separado según lo que necesitas. El presupuesto indica qué incluye, el precio y su vigencia. Nada se cobra sin un presupuesto aceptado por ti.</p>
+
+  <h2>Materiales</h2>
+  <p>El presupuesto aclara si los materiales están incluidos o los aporta el cliente.</p>
+
+  <h2>Cambios y cancelaciones</h2>
+  <p>Si necesitas cambiar o cancelar una visita, avísanos con anticipación por WhatsApp o al {negocio.telefonoVisible}. Los cambios en el trabajo acordado pueden modificar el precio, y siempre te lo avisamos antes.</p>
+
+  <h2>Fotos de la web</h2>
+  <p>Las imágenes de esta web muestran ejemplos del tipo de trabajos que realizamos. El resultado de cada trabajo depende del espacio y de los materiales elegidos.</p>
+
+  <h2>Contacto</h2>
+  <p>Ante cualquier duda sobre estas condiciones, escríbenos al {negocio.telefonoVisible}.</p>
+</TextoLegal>

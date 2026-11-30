@@ -1,0 +1,30 @@
+---
+const pasos = [
+  { n: '1', titulo: 'Nos cuentas qué necesitas', texto: 'Por WhatsApp o con el formulario. Si puedes, manda fotos del lugar.' },
+  { n: '2', titulo: 'Te pasamos el presupuesto', texto: 'Claro y por escrito, para que sepas qué incluye antes de empezar.' },
+  { n: '3', titulo: 'Hacemos el trabajo', texto: 'En el día acordado, con prolijidad, y dejamos todo limpio.' },
+];
+---
+<section id="como-trabajamos" class="seccion">
+  <div class="contenedor">
+    <div class="titulo-seccion aparecer">
+      <span class="etiqueta">Cómo trabajamos</span>
+      <h2>Pedir un trabajo es simple</h2>
+    </div>
+    <ol class="pasos">
+      {pasos.map((p) => (
+        <li class="paso aparecer">
+          <span class="numero" aria-hidden="true">{p.n}</span>
+          <h3>{p.titulo}</h3>
+          <p>{p.texto}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .pasos { list-style: none; padding: 0; margin: 0; display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+  .numero { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 2px solid var(--naranja); color: var(--blanco); font-weight: 800; margin-bottom: 1rem; }
+  .paso p { color: var(--gris-400); margin: 0; }
+</style>
